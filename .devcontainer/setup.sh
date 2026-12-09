@@ -55,6 +55,9 @@ grep -q 'SLSA course' ~/.bashrc || cat >> ~/.bashrc <<'RC'
 
 # SLSA course: use your own GitHub sign-in (gh auth login), not the Codespaces token
 unset GITHUB_TOKEN
+# SLSA course: keep private keys private. The kept folder can create files readable by others,
+# and ssh refuses to use a key like that, so tighten them after every command.
+PROMPT_COMMAND="chmod 600 /workspaces/.course-keep/ssh/slsa_signing 2>/dev/null; chmod -R go-rwx /workspaces/.course-keep 2>/dev/null; ${PROMPT_COMMAND:-}"
 RC
 
 echo ""
