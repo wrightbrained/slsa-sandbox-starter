@@ -21,9 +21,9 @@ verify() {  # verify <file> <expected sha256> <name>
   echo "    fingerprint OK"
 }
 
-echo "==> Installing git, a C compiler, make and Python"
+echo "==> Installing git, a C compiler, make, Python and openssl"
 sudo apt-get update -qq
-sudo apt-get install -y -qq git build-essential make python3 curl ca-certificates >/dev/null
+sudo apt-get install -y -qq git build-essential make python3 curl ca-certificates openssl unzip less >/dev/null
 
 echo "==> Installing jq $JQ"
 curl -fsSLo /tmp/jq "https://github.com/jqlang/jq/releases/download/jq-$JQ/jq-linux-amd64"
