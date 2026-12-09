@@ -1,0 +1,20 @@
+{
+  // SLSA for Engineers: a ready-made Linux workspace for the labs.
+  // Opens in your browser through GitHub Codespaces. Nothing to install on your computer.
+  "name": "SLSA for Engineers",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": { "version": "2.103.3" }
+  },
+  "hostRequirements": { "cpus": 2 },
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "customizations": {
+    "codespaces": { "openFiles": [ "README.md" ] },
+    "vscode": {
+      "settings": {
+        "files.eol": "\n",
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  }
+}
